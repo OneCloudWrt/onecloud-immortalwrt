@@ -4,9 +4,9 @@
 
 ## 快速开始
 
-仓库已锁定 [ImageBuilder ib-6.1](https://github.com/OneCloudWrt/imagebuilder/releases/tag/ib-6.1)。在本项目的 Actions 中运行 **Build OneCloud ImmortalWrt eMMC Firmware**，填写管理地址和网关。两者必须是同一 /24 下不同的主机地址。**在 main 分支运行会自动公开发布固件。**
+仓库已锁定 [ImageBuilder ib-6.1](https://github.com/OneCloudWrt/onecloud-imagebuilder/releases/tag/ib-6.1)。在本项目的 Actions 中运行 **Build OneCloud ImmortalWrt eMMC Firmware**，填写管理地址和网关。两者必须是同一 /24 下不同的主机地址。**在 main 分支运行会自动公开发布固件。**
 
-升级工具包时，从[同一份 Release](https://github.com/OneCloudWrt/imagebuilder/releases) 取标签和 `sha256sums.txt` 中 `imagebuilder.tar.zst` 的 SHA256，更新 `config/versions.env` 的 `IB_TAG` 和 `IB_SHA256`。构建从工具包内的 `versions.env` 读取上游版本、提交和内核版本。
+升级工具包时，从[同一份 Release](https://github.com/OneCloudWrt/onecloud-imagebuilder/releases) 取标签和 `sha256sums.txt` 中 `imagebuilder.tar.zst` 的 SHA256，更新 `config/versions.env` 的 `IB_TAG` 和 `IB_SHA256`。构建从工具包内的 `versions.env` 读取上游版本、提交和内核版本。
 
 ## 日常更新
 

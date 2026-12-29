@@ -14,4 +14,4 @@ actionlint
 
 单元测试使用模拟设备，不需要 sudo。升级测试优先使用 BusyBox ash，本地缺少 BusyBox 时使用 Bash。磁盘逻辑改动请覆盖失败路径。实机验证使用可清空的测试介质并保留恢复手段，注明未验证的项目。构建步骤见[构建指南](docs/building.md)。
 
-板级适配、内核补丁及镜像布局由 [ImageBuilder 项目](https://github.com/OneCloudWrt/imagebuilder) 维护。
+板级适配、内核补丁及镜像布局由 [ImageBuilder 项目](https://github.com/OneCloudWrt/onecloud-imagebuilder) 维护。

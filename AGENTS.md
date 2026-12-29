@@ -17,7 +17,7 @@
 - `files/` mirrors the firmware root. Use UCI defaults for first boot,
   sysctl files for kernel parameters, and the platform hook for packet steering.
 - Board sources, kernel patches, patch checks and image layout live in the
-  separate OneCloudWrt/imagebuilder project. Keep schedutil as the
+  separate OneCloudWrt/onecloud-imagebuilder project. Keep schedutil as the
   default governor. Do not fall back to a source build in this repository.
 - Edit the source tree. Treat `openwrt/`, `out/` and `work/` as local build
   or scratch directories.

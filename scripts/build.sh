@@ -30,7 +30,7 @@ fetch() {
     echo "$3  $2" | sha256sum -c -
 }
 
-release="https://github.com/OneCloudWrt/imagebuilder/releases/download/$IB_TAG"
+release="https://github.com/OneCloudWrt/onecloud-imagebuilder/releases/download/$IB_TAG"
 fetch "$release/imagebuilder.tar.zst" \
     "$tmp/imagebuilder.tar.zst" "$IB_SHA256"
 zstd -dc "$tmp/imagebuilder.tar.zst" | tar -xf - --strip-components=1 -C "$ib"
