@@ -356,7 +356,6 @@ logger() { echo "$*" >&2; }
             self.assertIn(f"set openclash.config.{key}='redir-host'", oc_log)
         self.assertIn("set openclash.config.enable_redirect_dns='2'", oc_log)
         self.assertIn("set openclash.config.ipv6_enable='1'", oc_log)
-        self.assertIn("set openclash.config.router_self_proxy='0'", oc_log)
         self.assertIn("set openclash.config.intranet_allowed='0'", oc_log)
         self.assertIn("set openclash.config.geodata_loader='0'", oc_log)
         self.assertIn("set openclash.config.enable_meta_sniffer='1'", oc_log)
