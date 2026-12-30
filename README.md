@@ -1,6 +1,6 @@
 # 玩客云 WS1608 · ImmortalWrt + OpenClash
 
-基于 **ImmortalWrt 25.12.2**，内置中文 LuCI 和 OpenClash，预设 **Redir-Host + 规则模式**。
+基于 **ImmortalWrt 25.12.3**，内置中文 LuCI 和 OpenClash，预设 **Redir-Host + 规则模式**。
 
 [下载固件](https://github.com/OneCloudWrt/onecloud-immortalwrt/releases) · [刷机指南](docs/flashing.md) · [常见问题](docs/flashing.md#恢复与排障) · [自定义构建](docs/building.md)
 
