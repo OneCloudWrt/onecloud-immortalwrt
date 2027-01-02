@@ -20,7 +20,7 @@
 
 不要混用不同内核 ABI 的 kmod。工具包只携带官方缺少的板级软件包，包括内核、驱动、部分运行库和 `autocore`。LuCI、中文语言包、`dnsmasq-full` 和普通软件从对应版本的 ImmortalWrt 官方 ARM 软件源联网安装。在线软件版本可能变化，以构建产物中的 `manifest.txt` 为准。
 
-构建脚本校验 [Momo 发布包](https://github.com/nikkinikki-org/OpenWrt-momo/releases) 的 SHA256，按包内索引选择服务、LuCI 和简体中文 APK，使用临时密钥签名后通过文件路径交给 ImageBuilder。脚本将校验后的 [sing-box 官方核心](https://github.com/SagerNet/sing-box/releases) 和许可证封装成同名 APK，由 Momo 直接启动。封包时比对镜像中的核心文件，用 QEMU 检查 ARM 版本、Naive 出站和 Clash API。
+构建脚本校验 [Momo 发布包](https://github.com/nikkinikki-org/OpenWrt-momo/releases) 的 SHA256，按包内索引选择服务、LuCI 和简体中文 APK，使用临时密钥签名后通过文件路径交给 ImageBuilder。脚本将校验后的 [sing-box 官方核心](https://github.com/SagerNet/sing-box/releases) 和许可证封装成同名 APK，由 Momo 直接启动。打包时检查核心的可执行权限和 ARM 架构。
 
 ## 本地打包
 

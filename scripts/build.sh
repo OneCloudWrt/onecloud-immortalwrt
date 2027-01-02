@@ -133,7 +133,7 @@ if [[ $target == manifest ]]; then exit 0; fi
 
 mkdir out
 cp "$manifest" out/manifest.txt
-scripts/pack-emmc-burn.sh "$bin" out "$host/bin/fwtool" "$core"
+scripts/pack-emmc-burn.sh "$bin" out "$ib/staging_dir/host/bin/fwtool"
 cp "$ib/.config" out/config.txt
 cp config/onecloud.config out/packages.txt
 cat config/versions.env "$ib/versions.env" > out/versions.env

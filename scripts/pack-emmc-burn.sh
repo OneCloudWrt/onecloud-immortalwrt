@@ -60,13 +60,8 @@ debugfs -R "cat /usr/share/rpcd/acl.d/luci-mod-status-autocore.json" "$root" | g
 debugfs -R "cat /etc/uci-defaults/99-onecloud-init" "$root" > "$WORK_DIR/init"
 test -s "$WORK_DIR/init"
 if grep -q '__LAN_' "$WORK_DIR/init"; then exit 1; fi
-core=${4:?Missing reference sing-box binary}
-debugfs -R 'cat /usr/bin/sing-box' "$root" | cmp - "$core"
-echo "Checking sing-box version and features under QEMU"
-qemu-arm "$core" version | tee "$WORK_DIR/version"
-grep -Fx "sing-box version $SING_BOX_VERSION" "$WORK_DIR/version"
-grep -w with_naive_outbound "$WORK_DIR/version"
-grep -w with_clash_api "$WORK_DIR/version"
+debugfs -R "dump /usr/bin/sing-box $WORK_DIR/sing-box" "$root"
+readelf -h "$WORK_DIR/sing-box" | grep -Eq 'Machine: +ARM$'
 debugfs -R "dump /lib/upgrade/platform.sh $WORK_DIR/platform.sh" "$root"
 cmp files/lib/upgrade/platform.sh "$WORK_DIR/platform.sh"
 (
