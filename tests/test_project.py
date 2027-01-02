@@ -385,16 +385,14 @@ logger() { echo "$*" >&2; }
         uci.chmod(0o755)
         env = dict(os.environ, PATH=f"{self.tmp}:/usr/bin:/bin")
         result = subprocess.run(["sh", script], env=env, capture_output=True, text=True, check=True)
-        for setting in ("momo.config.enabled=0",
-                        "momo.procd.rlimit_nofile_soft=65535",
-                        "momo.procd.rlimit_nofile_hard=65535",
-                        "momo.proxy.bypass_china_mainland_ip=1",
-                        "momo.proxy.router_proxy=0", "momo.proxy.lan_proxy=1",
-                        "momo.proxy.tcp_mode=redirect", "momo.proxy.udp_mode=tproxy",
-                        "momo.proxy.ipv4_dns_hijack=1", "momo.proxy.ipv6_dns_hijack=0",
-                        "momo.proxy.ipv4_proxy=1", "momo.proxy.ipv6_proxy=0"):
-            self.assertIn(f"set {setting}", result.stdout.splitlines())
-        self.assertEqual(result.stdout.splitlines()[-1], "commit momo")
+        commands = result.stdout.splitlines()
+        self.assertEqual(commands[-1], "commit momo")
+        self.assertCountEqual(commands[:-1], [
+            "set momo.proxy.udp_mode=tproxy",
+            "set momo.proxy.bypass_china_mainland_ip=1",
+            "set momo.proxy.ipv6_proxy=0",
+            "set momo.proxy.ipv6_dns_hijack=0",
+        ])
         env["FAIL"] = "set momo.proxy.udp_mode=tproxy"
         result = subprocess.run(["sh", script], env=env, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)

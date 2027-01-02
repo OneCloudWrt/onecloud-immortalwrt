@@ -46,7 +46,7 @@ ImmortalWrt 和 Linux 版本由所选 ImageBuilder 决定。安装 kmod 前请�
 - 内置 `dnsmasq-full`、TProxy 和 TUN。单网口 `eth0` 默认关闭 DHCPv4 和 DHCPv6 服务、RA、流卸载和 `odhcpd` 服务，清理未使用的 ULA 前缀，上游 DNS 为 `223.5.5.5`、`119.29.29.29`。
 - `lan6` 通过 `@lan` 获取 IPv6 地址和默认路由，不请求下游前缀，不采用上游 DNS。LAN 侧 IPv6 入站仅允许必要的 DHCPv6、ICMPv6 和已建立连接的返回流量。管理请使用 IPv4。
 - 单网口旁路由默认关闭 IPv4 ICMP Redirect 和 FullCone，启用 LAN 地址伪装、BBR、`fq_codel` 和 TCP MTU 探测（`tcp_mtu_probing=1`），已建立 TCP 连接跟踪超时设为 3600 秒，Socket 缓冲上限为 7.5 MB，RFS 全局表与单队列流表统一为 4096。
-- `files/etc/uci-defaults/zz-onecloud-momo` 由 Momo 管理核心，文件描述符软硬限制均为 65535。仅接管 LAN 客户端的 IPv4 DNS、TCP 和 UDP，默认绕过中国大陆 IPv4 地址。本机直连，系统统一对时。保留配置升级时跳过初始化。
+- `files/etc/uci-defaults/zz-onecloud-momo` 仅将 UDP 模式设为 TPROXY，开启中国大陆 IPv4 绕过，关闭 IPv6 透明代理和 IPv6 DNS 劫持。本机代理等其他选项沿用 Momo 默认值。保留配置升级时跳过初始化。
 
 ### 调频与收包
 
