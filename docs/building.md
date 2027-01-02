@@ -4,7 +4,7 @@
 
 ## 快速开始
 
-仓库已锁定 [ImageBuilder ib-11.1](https://github.com/OneCloudWrt/onecloud-imagebuilder/releases/tag/ib-11.1)。在本项目的 Actions 中选择 `momo` 分支，运行 **Build OneCloud ImmortalWrt eMMC Firmware**，填写管理地址和网关。两者必须是同一 /24 下不同的主机地址。**在 main 分支运行会自动公开发布固件。**
+仓库已锁定 [ImageBuilder ib-11.1](https://github.com/OneCloudWrt/onecloud-imagebuilder/releases/tag/ib-11.1)。在本项目的 Actions 中选择 `momo` 分支，运行 **Build OneCloud ImmortalWrt eMMC Firmware**，填写管理地址和网关。两者必须是同一 /24 下不同的主机地址。**手动构建成功后会公开发布 Momo 预发布版，管理地址和网关会写入发布说明。**
 
 升级工具包时，从[同一份 Release](https://github.com/OneCloudWrt/onecloud-imagebuilder/releases) 取标签和 `sha256sums.txt` 中 `imagebuilder.tar.zst` 的 SHA256，更新 `config/versions.env` 的 `IB_TAG` 和 `IB_SHA256`。构建从工具包内的 `versions.env` 读取上游版本、提交和内核版本。
 
@@ -65,6 +65,6 @@ ImmortalWrt 和 Linux 版本由所选 ImageBuilder 决定。安装 kmod 前请�
 
 手动构建会将完整的 `out/` 上传为 `firmware` Artifact，包含 `build-info.json` 和构建配置。`sha256sums.txt` 校验线刷镜像、外置镜像和 LuCI 升级包。
 
-仅 `main` 分支构建通过校验后自动发布 Release。工作流只上传 `*.burn.img.xz`、`*.img.gz`、`*.sysupgrade.tar` 和 `sha256sums.txt`。Release 说明公开本次构建的管理地址、网关和组件版本，并提供对应源码、许可证和构建记录的链接。
+`momo` 分支通过校验后自动发布预发布版，保留 `main` 的 Latest 标记。工作流只上传 `*.burn.img.xz`、`*.img.gz`、`*.sysupgrade.tar` 和 `sha256sums.txt`。Release 说明公开本次构建的管理地址、网关和组件版本，并提供对应源码、许可证和构建记录的链接。
 
 标签包含工作流运行编号和重试次数，例如 `v25.12.3-r42.1`。本地构建默认使用 `v25.12.3-local`。

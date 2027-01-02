@@ -7,7 +7,7 @@
 ## 上传步骤
 
 1. 在「备份与升级」下载配置备份，另存重要文件。检查备份清单中是否包含所需的网络、登录和 Momo 配置。妥善保管含密码和订阅的备份。
-2. 从同一次 `momo` 分支构建的 `firmware` 压缩包中取出 `onecloud-<版本>.sysupgrade.tar` 和 `sha256sums.txt`，按[校验说明](flashing.md#校验下载)核对 SHA256。只用可信来源的包，包内校验和只检查文件完整性。
+2. 从同一个 [OneCloud Momo 预发布版](https://github.com/OneCloudWrt/onecloud-immortalwrt/releases) 下载 `onecloud-<版本>.sysupgrade.tar` 和 `sha256sums.txt`，按[校验说明](flashing.md#校验下载)核对 SHA256。只用可信来源的包，包内校验和只检查文件完整性。
 3. 直接上传 `*.sysupgrade.tar`，无需解压。核对页面显示的摘要，按需勾选「保留配置」。遇到校验错误请停止，切勿强制刷写。外置启动镜像 `*.img.gz` 和线刷镜像 `*.burn.img.xz` 均不能用于此入口。
 4. 确认刷写后会断网并自动重启。保持供电，等待设备重新上线。保留配置时使用原管理地址与密码，否则使用新版本发行说明中的地址与初始密码，首次登录后立即修改。检查 LAN、DNS、Momo 及根分区容量。
 

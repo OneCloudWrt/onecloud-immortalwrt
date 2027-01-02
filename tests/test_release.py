@@ -44,6 +44,8 @@ class ReleaseTests(unittest.TestCase):
             args = (out / "args").read_text().splitlines()
             self.assertEqual(args[:args.index("--target")],
                              ["release", "create", tag, *images, sums.name])
+            self.assertIn("--prerelease", args)
+            self.assertIn("--latest=false", args)
             notes = Path(args[args.index("--notes-file") + 1]).read_text()
             for value in (tag, "10.0.0.5", "10.0.0.1", "6.12.103", "Momo test", "预装 sing-box vtest"):
                 self.assertIn(value, notes)

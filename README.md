@@ -12,7 +12,7 @@
 
 ## 下载与刷机
 
-本分支面向迅雷玩客云 WS1608，尚未实机验证。请从 `momo` 分支的 [Actions 构建](https://github.com/OneCloudWrt/onecloud-immortalwrt/actions/workflows/build.yml) 下载 `firmware`，解压后选择镜像和同包的 `sha256sums.txt`。从其他代理方案切换时，先备份，再进行不保留配置的升级，以应用新默认值。
+本分支面向迅雷玩客云 WS1608，尚未实机验证。请从 [Releases](https://github.com/OneCloudWrt/onecloud-immortalwrt/releases) 选择标题含 **OneCloud Momo** 的预发布版，下载所需镜像和同版本的 `sha256sums.txt`。从其他代理方案切换时，先备份，再进行不保留配置的升级，以应用新默认值。
 
 | 启动方式 | 下载文件 | 刷写工具 |
 |---|---|---|

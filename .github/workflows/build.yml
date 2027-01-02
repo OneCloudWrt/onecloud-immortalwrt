@@ -47,7 +47,7 @@ jobs:
 
   release:
     name: Publish Firmware Release
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/momo'
     needs: build
     runs-on: ubuntu-24.04
     permissions:
@@ -84,4 +84,4 @@ jobs:
             "[构建记录](\($run)) · [源码版本](\($src)/config/versions.env) · [项目许可 GPL-2.0-only](\($src)/LICENSE) · [上游来源与许可声明](\($src)/NOTICE)"
           ' build-info.json > "$RUNNER_TEMP/notes.md"
           gh release create "$TAG" "${images[@]}" sha256sums.txt --target "$GITHUB_SHA" \
-            --title "OneCloud $TAG" --notes-file "$RUNNER_TEMP/notes.md"
+            --prerelease --latest=false --title "OneCloud Momo $TAG" --notes-file "$RUNNER_TEMP/notes.md"

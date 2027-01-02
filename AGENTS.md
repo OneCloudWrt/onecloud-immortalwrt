@@ -32,5 +32,5 @@
 - Record hardware observations separately from build results in
   [docs/compatibility.md](docs/compatibility.md).
 - Pushes and pull requests run CI. Dispatching the firmware workflow on
-  `main` publishes a public release after checks pass. Keep concurrent builds
+  `momo` publishes a public prerelease after checks pass, preserving the latest stable release. Keep concurrent builds
   independent and dispatch only when a firmware build is requested.
