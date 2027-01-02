@@ -14,7 +14,7 @@ if [[ $target == image && -e out ]]; then
     exit 1
 fi
 if [[ -z "$IB_TAG" || ! "$IB_SHA256" =~ ^[0-9a-f]{64}$ ]]; then
-    echo "Set IB_TAG and IB_SHA256 in config/versions.env from the same OneCloud ImageBuilder build." >&2
+    echo "Set IB_TAG and IB_SHA256 in config/versions.env from the same OneCloud ImageBuilder release." >&2
     exit 1
 fi
 tmp=$(mktemp -d)
@@ -30,15 +30,9 @@ fetch() {
     echo "$3  $2" | sha256sum -c -
 }
 
-if [[ -n ${IB_ARCHIVE:-} ]]; then
-    cp "$IB_ARCHIVE" "$tmp/imagebuilder.tar.zst"
-elif [[ $IB_TAG =~ ^run-([0-9]+)$ ]]; then
-    gh run download "${BASH_REMATCH[1]}" --repo OneCloudWrt/onecloud-imagebuilder --name imagebuilder --dir "$tmp"
-else
-    release="https://github.com/OneCloudWrt/onecloud-imagebuilder/releases/download/$IB_TAG"
-    curl -fsSL --retry 3 "$release/imagebuilder.tar.zst" -o "$tmp/imagebuilder.tar.zst"
-fi
-echo "$IB_SHA256  $tmp/imagebuilder.tar.zst" | sha256sum -c -
+release="https://github.com/OneCloudWrt/onecloud-imagebuilder/releases/download/$IB_TAG"
+fetch "$release/imagebuilder.tar.zst" \
+    "$tmp/imagebuilder.tar.zst" "$IB_SHA256"
 zstd -dc "$tmp/imagebuilder.tar.zst" | tar -xf - --strip-components=1 -C "$ib"
 for key in USE_APK SIGNATURE_CHECK TARGET_amlogic_meson8b_DEVICE_thunder-onecloud TARGET_ROOTFS_EXT4FS; do
     grep -Fx "CONFIG_$key=y" "$ib/.config" || { echo "Incompatible ImageBuilder: $key" >&2; exit 1; }

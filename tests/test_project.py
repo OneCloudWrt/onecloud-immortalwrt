@@ -130,11 +130,6 @@ endif
                 bundle.add(apk, f"sing-box-{core_version}-linux-armv7-musl/{name}")
         stubs = {
             "bin/git": 'test "$1" = rev-parse; echo project',
-            "bin/gh": """
-test "$1 $2 $3" = 'run download 123'
-test "$4 $5 $6 $7 $8" = '--repo OneCloudWrt/onecloud-imagebuilder --name imagebuilder --dir'
-cp imagebuilder.tar.zst "$9/"
-""",
             "bin/curl": """
 case "$4" in
     */sing-box-*-linux-armv7-musl.tar.gz) cp core.tar.gz "$6" ;;
@@ -154,10 +149,10 @@ for ext in img.gz burn.img.xz sysupgrade.tar; do echo test > "$2/immortalwrt-one
         version = next(line.split("=v")[1] for line in versions.read_text().splitlines()
                        if line.startswith("MOMO_TAG="))
 
-        def run(*args, kernel="6.12.103", message="ok", plugin=version, core=core_version + "-r1", local=""):
+        def run(*args, kernel="6.12.103", message="ok", plugin=version, core=core_version + "-r1"):
             return subprocess.run(["bash", Path("scripts/build.sh").resolve(), *args], cwd=self.tmp,
                                   env=dict(PATH=f"{tools}:{os.environ['PATH']}", VERSION=plugin,
-                                           KERNEL=kernel, MESSAGE=message, CORE=core, IB_ARCHIVE=local),
+                                           KERNEL=kernel, MESSAGE=message, CORE=core),
                                   capture_output=True, text=True)
 
         with versions.open("a") as f:
@@ -166,8 +161,6 @@ for ext in img.gz burn.img.xz sysupgrade.tar; do echo test > "$2/immortalwrt-one
         with versions.open("a") as f:
             for key, name in (("IB", archive), ("MOMO", plugin), ("SING_BOX", core)):
                 f.write(f"{key}_SHA256={hashlib.sha256(name.read_bytes()).hexdigest()}\n")
-        self.assertNotEqual(run("--check-packages", local=plugin).returncode, 0)
-        self.assertEqual(run("--check-packages", local=archive).returncode, 0)
         valid_core = core.read_bytes()
         core.write_bytes(b"corrupt")
         self.assertNotEqual(run("--check-packages").returncode, 0)
@@ -183,8 +176,6 @@ for ext in img.gz burn.img.xz sysupgrade.tar; do echo test > "$2/immortalwrt-one
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("Expected Momo", run("--check-packages", plugin="0.1").stderr)
         self.assertFalse((self.tmp / "out").exists())
-        with versions.open("a") as f:
-            f.write("IB_TAG=run-123\n")
         result = run()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         info = json.loads((self.tmp / "out/build-info.json").read_text())

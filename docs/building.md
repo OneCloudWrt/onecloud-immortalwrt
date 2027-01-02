@@ -4,9 +4,9 @@
 
 ## 快速开始
 
-仓库已锁定 [momo 分支的 ImageBuilder 构建](https://github.com/OneCloudWrt/onecloud-imagebuilder/actions/runs/53306115816)，随包提供 `kmod-dummy` 和 `kmod-netlink-diag`。在本项目的 Actions 中选择 `momo` 分支，运行 **Build OneCloud ImmortalWrt eMMC Firmware**，填写管理地址和网关。两者必须是同一 /24 下不同的主机地址。**在 main 分支运行会自动公开发布固件。**
+仓库已锁定 [ImageBuilder ib-11.1](https://github.com/OneCloudWrt/onecloud-imagebuilder/releases/tag/ib-11.1)。在本项目的 Actions 中选择 `momo` 分支，运行 **Build OneCloud ImmortalWrt eMMC Firmware**，填写管理地址和网关。两者必须是同一 /24 下不同的主机地址。**在 main 分支运行会自动公开发布固件。**
 
-分支工具包使用 `IB_TAG=run-<运行编号>`，本地需要安装 GitHub CLI 并用 `gh auth login` 登录。本次 Artifact 于 2027-04-02 到期。可用 `IB_ARCHIVE=/path/to/imagebuilder.tar.zst` 指定本地副本，脚本仍校验 SHA256。过期且没有副本时需重新构建并更新编号和 SHA256。切换至正式版时，从[同一份 Release](https://github.com/OneCloudWrt/onecloud-imagebuilder/releases) 取标签和 `sha256sums.txt` 中 `imagebuilder.tar.zst` 的 SHA256，更新 `config/versions.env` 的 `IB_TAG` 和 `IB_SHA256`。构建从工具包内的 `versions.env` 读取上游版本、提交和内核版本。
+升级工具包时，从[同一份 Release](https://github.com/OneCloudWrt/onecloud-imagebuilder/releases) 取标签和 `sha256sums.txt` 中 `imagebuilder.tar.zst` 的 SHA256，更新 `config/versions.env` 的 `IB_TAG` 和 `IB_SHA256`。构建从工具包内的 `versions.env` 读取上游版本、提交和内核版本。
 
 ## 日常更新
 
