@@ -4,7 +4,7 @@ OneCloud ImmortalWrt eMMC
 上游代码保留原作者版权及其许可。仓库许可证不统一覆盖固件中的独立组件。
 
 构建来源与工具
-- OneCloud ImageBuilder https://github.com/OneCloudWrt/imagebuilder
+- OneCloud ImageBuilder https://github.com/OneCloudWrt/onecloud-imagebuilder
 - ImmortalWrt https://github.com/immortalwrt/immortalwrt
 - LuCI https://github.com/immortalwrt/luci
 - Momo https://github.com/nikkinikki-org/OpenWrt-momo

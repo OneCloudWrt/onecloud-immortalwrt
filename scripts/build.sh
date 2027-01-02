@@ -33,9 +33,9 @@ fetch() {
 if [[ -n ${IB_ARCHIVE:-} ]]; then
     cp "$IB_ARCHIVE" "$tmp/imagebuilder.tar.zst"
 elif [[ $IB_TAG =~ ^run-([0-9]+)$ ]]; then
-    gh run download "${BASH_REMATCH[1]}" --repo OneCloudWrt/imagebuilder --name imagebuilder --dir "$tmp"
+    gh run download "${BASH_REMATCH[1]}" --repo OneCloudWrt/onecloud-imagebuilder --name imagebuilder --dir "$tmp"
 else
-    release="https://github.com/OneCloudWrt/imagebuilder/releases/download/$IB_TAG"
+    release="https://github.com/OneCloudWrt/onecloud-imagebuilder/releases/download/$IB_TAG"
     curl -fsSL --retry 3 "$release/imagebuilder.tar.zst" -o "$tmp/imagebuilder.tar.zst"
 fi
 echo "$IB_SHA256  $tmp/imagebuilder.tar.zst" | sha256sum -c -

@@ -132,7 +132,7 @@ endif
             "bin/git": 'test "$1" = rev-parse; echo project',
             "bin/gh": """
 test "$1 $2 $3" = 'run download 123'
-test "$4 $5 $6 $7 $8" = '--repo OneCloudWrt/imagebuilder --name imagebuilder --dir'
+test "$4 $5 $6 $7 $8" = '--repo OneCloudWrt/onecloud-imagebuilder --name imagebuilder --dir'
 cp imagebuilder.tar.zst "$9/"
 """,
             "bin/curl": """

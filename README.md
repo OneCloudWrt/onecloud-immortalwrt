@@ -1,6 +1,6 @@
 # 玩客云 WS1608 · ImmortalWrt + Momo
 
-基于 **ImmortalWrt 25.12.2**，内置中文 LuCI、[Momo](https://github.com/nikkinikki-org/OpenWrt-momo) 和支持 Naive 出站的官方 ARMv7 musl 版 sing-box。默认关闭代理，导入配置后可为指定客户端分流。
+基于 **ImmortalWrt 25.12.3**，内置中文 LuCI、[Momo](https://github.com/nikkinikki-org/OpenWrt-momo) 和支持 Naive 出站的官方 ARMv7 musl 版 sing-box。默认关闭代理，导入配置后可为指定客户端分流。
 
 [刷机指南](docs/flashing.md) · [常见问题](docs/flashing.md#恢复与排障) · [自定义构建](docs/building.md)
 
@@ -8,11 +8,11 @@
 - **S805 四核调优**。调频、收包和网卡中断分核运行。
 - **单网口旁路由**。支持原生 IPv6 出站和 IPv6 代理节点。默认启用 LAN 地址伪装，关闭 DHCP 服务和 IPv6 路由通告，由主路由统一分配地址。
 
-自定义固件统一使用[玩客云专用 ImageBuilder](https://github.com/OneCloudWrt/imagebuilder)。更新软件和配置请看[打包指南](docs/building.md)。
+自定义固件统一使用[玩客云专用 ImageBuilder](https://github.com/OneCloudWrt/onecloud-imagebuilder)。更新软件和配置请看[打包指南](docs/building.md)。
 
 ## 下载与刷机
 
-本分支面向迅雷玩客云 WS1608，尚未实机验证。请从 `momo` 分支的 [Actions 构建](https://github.com/OneCloudWrt/immortalwrt/actions/workflows/build.yml) 下载 `firmware`，解压后选择镜像和同包的 `sha256sums.txt`。从其他代理方案切换时，先备份，再进行不保留配置的升级，以应用新默认值。
+本分支面向迅雷玩客云 WS1608，尚未实机验证。请从 `momo` 分支的 [Actions 构建](https://github.com/OneCloudWrt/onecloud-immortalwrt/actions/workflows/build.yml) 下载 `firmware`，解压后选择镜像和同包的 `sha256sums.txt`。从其他代理方案切换时，先备份，再进行不保留配置的升级，以应用新默认值。
 
 | 启动方式 | 下载文件 | 刷写工具 |
 |---|---|---|
