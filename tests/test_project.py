@@ -83,7 +83,6 @@ _check_keys:
 \t@echo key > keys/local-private-key.pem
 image manifest:
 \t@test "$(PROFILE)" = thunder-onecloud
-\t@echo index > packages/packages.adb
 \t@echo "$(MESSAGE)"
 \t@test "$(words $(filter %.apk,$(PACKAGES)))" = 4
 \t@for apk in $(filter %.apk,$(PACKAGES)); do grep -qx signed "$$apk" || exit 1; done

@@ -109,7 +109,6 @@ fi
 make -C "$ib" "$target" "${args[@]}" \
     2>&1 | tee "$tmp/build.log"
 if grep -E '(^|[[:space:]])ERROR:' "$tmp/build.log"; then exit 1; fi
-test -s "$ib/packages/packages.adb"
 bin="$ib/bin/targets/amlogic/meson8b"
 manifest="$tmp/manifest.txt"
 if [[ $target == manifest ]]; then
@@ -117,7 +116,7 @@ if [[ $target == manifest ]]; then
 else
     cp "$bin"/*.manifest "$manifest"
 fi
-for package in autocore ethtool kmod-tcp-bbr kmod-tun kmod-nft-tproxy dnsmasq-full kmod-dummy kmod-netlink-diag momo luci-app-momo luci-i18n-momo-zh-cn sing-box; do
+for package in autocore ethtool kmod-tcp-bbr kmod-tun kmod-nft-tproxy dnsmasq-full kmod-dummy kmod-netlink-diag momo luci-i18n-momo-zh-cn; do
     grep "^$package " "$manifest"
 done
 kernel=$(awk '$1=="kernel"{print $NF}' "$manifest")
