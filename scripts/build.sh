@@ -109,6 +109,7 @@ fi
 make -C "$ib" "$target" "${args[@]}" \
     2>&1 | tee "$tmp/build.log"
 if grep -E '(^|[[:space:]])ERROR:' "$tmp/build.log"; then exit 1; fi
+test -s "$ib/packages/packages.adb"
 bin="$ib/bin/targets/amlogic/meson8b"
 manifest="$tmp/manifest.txt"
 if [[ $target == manifest ]]; then
